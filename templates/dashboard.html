@@ -1,0 +1,778 @@
+
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<style>
+
+/* ========== GENERAL ========== */
+
+body {
+    background: #f5f7fb;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #26364a;
+}
+
+.dashboard-container {
+    padding: 30px 35px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+/* ========== PAGE HEADER ========== */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5eaf1;
+    gap: 15px;
+}
+
+.page-heading h2 {
+    font-size: 25px;
+    font-weight: 700;
+    color: #19365e;
+    margin: 0 0 7px;
+}
+
+.page-heading p {
+    font-size: 14px;
+    color: #7b8798;
+    margin: 0;
+}
+
+.admin-badge {
+    background: #eaf1fb;
+    color: #285b99;
+    border: 1px solid #d9e5f5;
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ========== SECTION HEADING ========== */
+
+.section-header {
+    margin-top: 32px;
+    margin-bottom: 19px;
+}
+
+.section-header h4 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #19365e;
+    margin-bottom: 5px;
+}
+
+.section-header p {
+    color: #8a96a6;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ========== STATISTICS CARDS ========== */
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #e6ebf2;
+    border-radius: 12px;
+    padding: 21px;
+    height: 100%;
+    transition: 0.25s ease;
+}
+
+.stat-card:hover {
+    border-color: #b8cce8;
+    box-shadow: 0 7px 20px rgba(29, 61, 103, 0.08);
+    transform: translateY(-3px);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+}
+
+.student-icon,
+.attendance-icon {
+    background: #eaf2fc;
+    color: #326db2;
+}
+
+.teacher-icon,
+.user-icon {
+    background: #eaf5f0;
+    color: #328365;
+}
+
+.marks-icon,
+.fees-icon {
+    background: #f0edfa;
+    color: #7560a8;
+}
+
+.stat-number {
+    font-size: 30px;
+    font-weight: 700;
+    color: #243d5d;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #78869a;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.stat-link {
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #326db2;
+}
+
+.stat-link:hover {
+    color: #174b89;
+}
+
+/* ========== QUICK ACTIONS ========== */
+
+.action-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e6ebf2;
+    border-radius: 11px;
+    height: 100%;
+    text-decoration: none;
+    color: #34465d;
+    transition: 0.25s ease;
+}
+
+.action-card:hover {
+    border-color: #a9c5e9;
+    background: #fbfdff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(29, 61, 103, 0.07);
+    color: #245d9e;
+}
+
+.action-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 9px;
+    background: #edf3fb;
+    color: #326db2;
+    font-size: 19px;
+}
+
+.action-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.action-text small {
+    display: block;
+    font-size: 11px;
+    color: #8b96a6;
+    margin-top: 4px;
+}
+
+/* ========== REPORTS ========== */
+
+.report-card {
+    background: #ffffff;
+    border: 1px solid #e6ebf2;
+    border-radius: 11px;
+    padding: 19px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    text-decoration: none;
+    color: #34465d;
+    transition: 0.25s ease;
+}
+
+.report-card:hover {
+    border-color: #a9c5e9;
+    background: #fbfdff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(29, 61, 103, 0.07);
+    color: #245d9e;
+}
+
+.report-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.report-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #edf3fb;
+    color: #326db2;
+    border-radius: 9px;
+    font-size: 19px;
+}
+
+.report-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.report-text small {
+    display: block;
+    color: #8995a5;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.report-arrow {
+    color: #94a2b5;
+    font-size: 17px;
+}
+
+/* ========== BOTTOM SECTION ========== */
+
+.bottom-action {
+    background: #ffffff;
+    border: 1px solid #e6ebf2;
+    border-radius: 11px;
+    padding: 19px 22px;
+    margin-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.bottom-action h5 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #19365e;
+    margin-bottom: 5px;
+}
+
+.bottom-action p {
+    font-size: 12px;
+    color: #8a96a6;
+    margin: 0;
+}
+
+.logout-btn {
+    background: #ffffff;
+    color: #c34b4b;
+    border: 1px solid #e6bebe;
+    border-radius: 7px;
+    padding: 9px 17px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background: #c34b4b;
+    color: #ffffff;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+@media (max-width: 768px) {
+
+    .dashboard-container {
+        padding: 20px 13px;
+    }
+
+    .page-heading h2 {
+        font-size: 21px;
+    }
+
+    .section-header h4 {
+        font-size: 17px;
+    }
+
+    .stat-card {
+        padding: 15px 12px;
+    }
+
+    .stat-number {
+        font-size: 25px;
+    }
+
+    .stat-label {
+        font-size: 12px;
+    }
+
+    .action-card {
+        padding: 12px 9px;
+        gap: 9px;
+    }
+
+    .action-icon {
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+        font-size: 17px;
+    }
+
+    .action-text strong {
+        font-size: 11px;
+    }
+
+    .action-text small {
+        font-size: 10px;
+    }
+
+    .report-card {
+        padding: 13px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .dashboard-container {
+        padding: 15px 9px;
+    }
+
+    .stat-card {
+        padding: 12px 9px;
+    }
+
+    .stat-number {
+        font-size: 22px;
+    }
+
+    .stat-link {
+        font-size: 10px;
+    }
+
+    .action-card {
+        display: block;
+        text-align: center;
+    }
+
+    .action-icon {
+        margin: 0 auto 8px;
+    }
+
+    .bottom-action {
+        padding: 14px;
+    }
+}
+
+</style>
+
+
+<div class="container-fluid dashboard-container">
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-heading">
+
+        <div>
+            <h2>School Management Dashboard</h2>
+            <p>Overview of school activities and administration.</p>
+        </div>
+
+        <div class="admin-badge">
+            <i class="bi bi-person-circle me-1"></i>
+            Administrator
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD OVERVIEW -->
+
+    <div class="section-header">
+        <h4>Dashboard Overview</h4>
+        <p>Summary of school information and records.</p>
+    </div>
+
+
+    <div class="row g-3">
+
+        <!-- STUDENTS -->
+
+        <div class="col-xl-4 col-md-6 col-6">
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon student-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                </div>
+
+                <h2 class="stat-number">{{ total_students }}</h2>
+                <div class="stat-label">Total Students</div>
+
+                <a href="/students" class="stat-link">
+                    Manage Students <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- TEACHERS -->
+
+        <div class="col-xl-4 col-md-6 col-6">
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon teacher-icon">
+                        <i class="bi bi-person-workspace"></i>
+                    </div>
+                </div>
+
+                <h2 class="stat-number">{{ total_teachers }}</h2>
+                <div class="stat-label">Total Teachers</div>
+
+                <a href="/teachers" class="stat-link">
+                    Manage Teachers <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- ATTENDANCE -->
+
+        <div class="col-xl-4 col-md-6 col-6">
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon attendance-icon">
+                        <i class="bi bi-calendar-check-fill"></i>
+                    </div>
+                </div>
+
+                <h2 class="stat-number">{{ total_attendance }}</h2>
+                <div class="stat-label">Total Attendance</div>
+
+                <a href="/attendance" class="stat-link">
+                    View Attendance <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- USERS -->
+
+        <div class="col-xl-4 col-md-6 col-6">
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon user-icon">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                </div>
+
+                <h2 class="stat-number">{{ total_users }}</h2>
+                <div class="stat-label">Total Users</div>
+
+                <a href="/profile" class="stat-link">
+                    My Profile <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- MARKS -->
+
+        <div class="col-xl-4 col-md-6 col-6">
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon marks-icon">
+                        <i class="bi bi-journal-check"></i>
+                    </div>
+                </div>
+
+                <h2 class="stat-number">{{ total_marks }}</h2>
+                <div class="stat-label">Total Marks</div>
+
+                <a href="/marks" class="stat-link">
+                    Manage Marks <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- FEES -->
+
+        <div class="col-xl-4 col-md-6 col-6">
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon fees-icon">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+                </div>
+
+                <h2 class="stat-number">{{ total_fees }}</h2>
+                <div class="stat-label">Total Fees Records</div>
+
+                <a href="/fees" class="stat-link">
+                    Manage Fees <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="section-header">
+        <h4>Quick Actions</h4>
+        <p>Frequently used administrative operations.</p>
+    </div>
+
+
+    <div class="row g-3">
+
+        <div class="col-xl-3 col-md-4 col-6">
+            <a href="/students/add" class="action-card">
+                <div class="action-icon">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+                <div class="action-text">
+                    <strong>Add Student</strong>
+                    <small>Register new student</small>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-xl-3 col-md-4 col-6">
+            <a href="/teachers/add" class="action-card">
+                <div class="action-icon">
+                    <i class="bi bi-person-badge-fill"></i>
+                </div>
+                <div class="action-text">
+                    <strong>Add Teacher</strong>
+                    <small>Register new teacher</small>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-xl-3 col-md-4 col-6">
+            <a href="/attendance/add" class="action-card">
+                <div class="action-icon">
+                    <i class="bi bi-calendar-plus-fill"></i>
+                </div>
+                <div class="action-text">
+                    <strong>Mark Attendance</strong>
+                    <small>Update attendance</small>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-xl-3 col-md-4 col-6">
+            <a href="/attendance/today" class="action-card">
+                <div class="action-icon">
+                    <i class="bi bi-calendar-day-fill"></i>
+                </div>
+                <div class="action-text">
+                    <strong>Today's Attendance</strong>
+                    <small>View daily records</small>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-xl-3 col-md-4 col-6">
+            <a href="/attendance/monthly" class="action-card">
+                <div class="action-icon">
+                    <i class="bi bi-calendar-month-fill"></i>
+                </div>
+                <div class="action-text">
+                    <strong>Monthly Attendance</strong>
+                    <small>Monthly records</small>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-xl-3 col-md-4 col-6">
+            <a href="/attendance/roll-search" class="action-card">
+                <div class="action-icon">
+                    <i class="bi bi-search"></i>
+                </div>
+                <div class="action-text">
+                    <strong>Search Roll No</strong>
+                    <small>Find attendance</small>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-xl-3 col-md-4 col-6">
+            <a href="/marks/add" class="action-card">
+                <div class="action-icon">
+                    <i class="bi bi-journal-plus"></i>
+                </div>
+                <div class="action-text">
+                    <strong>Add Student Marks</strong>
+                    <small>Enter academic marks</small>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-xl-3 col-md-4 col-6">
+            <a href="/fees/add" class="action-card">
+                <div class="action-icon">
+                    <i class="bi bi-wallet-fill"></i>
+                </div>
+                <div class="action-text">
+                    <strong>Collect Student Fees</strong>
+                    <small>Add fee records</small>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- REPORTS AND RECORDS -->
+
+    <div class="section-header">
+        <h4>Reports & Records</h4>
+        <p>Access and manage school records.</p>
+    </div>
+
+
+    <div class="row g-3">
+
+        <div class="col-xl-4 col-md-6 col-12">
+            <a href="/students" class="report-card">
+                <div class="report-left">
+                    <div class="report-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <div class="report-text">
+                        <strong>Student Records</strong>
+                        <small>View student details</small>
+                    </div>
+                </div>
+                <i class="bi bi-arrow-right report-arrow"></i>
+            </a>
+        </div>
+
+
+        <div class="col-xl-4 col-md-6 col-12">
+            <a href="/teachers" class="report-card">
+                <div class="report-left">
+                    <div class="report-icon">
+                        <i class="bi bi-person-workspace"></i>
+                    </div>
+                    <div class="report-text">
+                        <strong>Teacher Records</strong>
+                        <small>View teacher details</small>
+                    </div>
+                </div>
+                <i class="bi bi-arrow-right report-arrow"></i>
+            </a>
+        </div>
+
+
+        <div class="col-xl-4 col-md-6 col-12">
+            <a href="/attendance" class="report-card">
+                <div class="report-left">
+                    <div class="report-icon">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <div class="report-text">
+                        <strong>Attendance Records</strong>
+                        <small>View attendance details</small>
+                    </div>
+                </div>
+                <i class="bi bi-arrow-right report-arrow"></i>
+            </a>
+        </div>
+
+
+        <div class="col-xl-4 col-md-6 col-12">
+            <a href="/marks" class="report-card">
+                <div class="report-left">
+                    <div class="report-icon">
+                        <i class="bi bi-journal-text"></i>
+                    </div>
+                    <div class="report-text">
+                        <strong>Student Marks</strong>
+                        <small>View academic performance</small>
+                    </div>
+                </div>
+                <i class="bi bi-arrow-right report-arrow"></i>
+            </a>
+        </div>
+
+
+        <div class="col-xl-4 col-md-6 col-12">
+            <a href="/fees" class="report-card">
+                <div class="report-left">
+                    <div class="report-icon">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+                    <div class="report-text">
+                        <strong>Student Fees</strong>
+                        <small>View fees information</small>
+                    </div>
+                </div>
+                <i class="bi bi-arrow-right report-arrow"></i>
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- BOTTOM ACTION -->
+
+    <div class="bottom-action">
+
+        <div>
+            <h5>School Administration</h5>
+            <p>School management and record administration.</p>
+        </div>
+
+        <a href="/logout" class="logout-btn">
+            <i class="bi bi-box-arrow-right me-1"></i>
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

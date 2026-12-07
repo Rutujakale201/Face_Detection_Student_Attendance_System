@@ -1,0 +1,77 @@
+
+<style>
+.custom-footer {
+    background: linear-gradient(120deg, #102344, #2475db);
+    color: white;
+    padding: 25px 0 12px;
+    margin-top: 35px;
+    border-top: 3px solid #4da3ff;
+}
+
+.custom-footer h5 {
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.custom-footer p {
+    font-size: 14px;
+    color: #e0eaf7;
+    margin-bottom: 7px;
+}
+
+.custom-footer a {
+    color: #e0eaf7;
+    text-decoration: none;
+}
+
+.custom-footer a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid #ffffff40;
+    margin-top: 15px;
+    padding-top: 12px;
+    text-align: center;
+}
+</style>
+
+<footer class="custom-footer">
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-md-6 text-center mb-3">
+                <h5>🎓 School Management System</h5>
+                <p>Manage Students, Teachers and Attendance Easily.</p>
+            </div>
+
+            <div class="col-md-6 text-center mb-3">
+                <h5>Quick Links</h5>
+                <p>
+                    <a href="/">Home</a> |
+                    <a href="/login">Admin Login</a> |
+                    <a href="/student/login">Student Login</a>
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © 2026 School Management System |
+                All Rights Reserved ❤️
+            </p>
+        </div>
+
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
